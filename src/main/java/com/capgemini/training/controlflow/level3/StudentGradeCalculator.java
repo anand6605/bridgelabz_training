@@ -1,0 +1,52 @@
+package com.capgemini.training.controlflow.level3;
+
+import java.util.Scanner;
+
+/**
+ * Computes average mark, percentage, grade, and remarks for Physics, Chemistry, and Maths.
+ *
+ * @author Anand
+ * @since 29-12-2026
+ */
+public class StudentGradeCalculator {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter Physics mark (0-100): ");
+        double physics = input.nextDouble();
+        System.out.print("Enter Chemistry mark (0-100): ");
+        double chemistry = input.nextDouble();
+        System.out.print("Enter Maths mark (0-100): ");
+        double maths = input.nextDouble();
+
+        double average = (physics + chemistry + maths) / 3.0;
+        String grade;
+        String remarks;
+
+        if (average >= 80) {
+            grade = "A";
+            remarks = "Level 4, above agency-normalized standards";
+        } else if (average >= 70) {
+            grade = "B";
+            remarks = "Level 3, at agency-normalized standards";
+        } else if (average >= 60) {
+            grade = "C";
+            remarks = "Level 2, below, but approaching agency-normalized standards";
+        } else if (average >= 50) {
+            grade = "D";
+            remarks = "Level 1, well below agency-normalized standards";
+        } else if (average >= 40) {
+            grade = "E";
+            remarks = "Level 1-, too below agency-normalized standards";
+        } else {
+            grade = "R";
+            remarks = "Remedial standards";
+        }
+
+        System.out.println("Average Mark: " + average + "%");
+        System.out.println("Grade: " + grade);
+        System.out.println("Remarks: " + remarks);
+
+        input.close();
+    }
+}
